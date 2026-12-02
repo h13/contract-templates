@@ -20,9 +20,16 @@ on:
           - contract
           - regulation
 
+permissions:
+  contents: read
+
 jobs:
   import:
     runs-on: ubuntu-latest
+    # peter-evans/create-pull-request pushes a branch and opens a PR
+    permissions:
+      contents: write
+      pull-requests: write
 
     steps:
       - name: Checkout repository
